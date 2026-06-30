@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🎉 Oshadi · next level birthday</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #ffe6ec, #fbc4d0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+      padding: 16px;
+      margin: 0;
+      overflow-x: hidden;
+      perspective: 1200px;
+    }
+    .card {
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 240, 240, 0.5);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border-radius: 80px 80px 48px 48px;
+      padding: 28px 20px 36px;
+      box-shadow: 0 40px 60px rgba(160, 60, 80, 0.25), 0 0 0 2px rgba(255, 200, 210, 0.6);
+      border: 2px solid rgba(255, 220, 230, 0.7);
+      transform: rotateY(2deg) rotateX(1deg);
+      transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    .card:hover {
+      transform: rotateY(0deg) rotateX(0deg) scale(1.01);
+    }
+    h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #b13e5a, #f26b8a, #b13e5a);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 3s ease-in-out infinite alternate;
+      text-shadow: 0 8px 30px rgba(255, 100, 130, 0.3);
+      letter-spacing: 3px;
+      word-break: break-word;
+      margin-bottom: 4px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .sub-message {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #4f1f2b;
+      background: rgba(255, 235, 240, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 8px 32px;
+      border-radius: 80px;
+      display: inline-block;
+      border: 2px solid #ffb3c6;
+      box-shadow: 0 8px 0 #b46b7a, 0 12px 28px rgba(190, 70, 90, 0.2);
+      transform: rotate(-1.5deg) scale(1);
+      transition: 0.3s;
+      margin-bottom: 16px;
+    }
+    .sub-message:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    /* 3D cake stage */
+    .cake-stage {
+      background: rgba(252, 225, 232, 0.5);
+      backdrop-filter: blur(4px);
+      border-radius: 120px 120px 40px 40px;
+      padding: 30px 16px 24px;
+      margin: 10px 0 20px;
+      box-shadow: inset 0 -8px 0 #dba9b6, 0 20px 40px rgba(160, 70, 90, 0.25);
+      border: 2px solid rgba(255, 215, 225, 0.8);
+      position: relative;
+      transition: 0.3s;
+      transform-style: preserve-3d;
+    }
+    .cake-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cake-wrapper:active {
+      transform: scale(0.97) rotateX(4deg);
+    }
+    .cake {
+      position: relative;
+      width: 260px;
+      height: 200px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cake:hover {
+      transform: rotateY(6deg) rotateX(4deg) scale(1.02);
+    }
+    /* layers with 3D depth */
+    .layer {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%) translateZ(10px);
+      border-radius: 40px 40px 12px 12px;
+      width: 100%;
+      height: 52px;
+      background: #f7c1b0;
+      border-bottom: 6px solid #d6907a;
+      box-shadow: 0 8px 0 #b06b58, 0 16px 30px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+    .layer-bottom {
+      bottom: 0;
+      height: 72px;
+      background: #dba08b;
+      border-radius: 40px 40px 24px 24px;
+      border-bottom: 8px solid #b47a66;
+      box-shadow: 0 10px 0 #8d5f4e, 0 20px 40px rgba(0,0,0,0.2);
+      transform: translateX(-50%) translateZ(20px);
+    }
+    .layer-middle {
+      bottom: 56px;
+      background: #f3c5b4;
+      border-bottom: 6px solid #cb9884;
+      height: 56px;
+      width: 86%;
+      box-shadow: 0 8px 0 #a57361, 0 14px 28px rgba(0,0,0,0.12);
+      transform: translateX(-50%) translateZ(30px);
+    }
+    .layer-top {
+      bottom: 104px;
+      background: #fad6c4;
+      height: 52px;
+      width: 70%;
+      border-radius: 50px 50px 16px 16px;
+      border-bottom: 6px solid #dbaa94;
+      box-shadow: 0 8px 0 #b5836d, 0 14px 28px rgba(0,0,0,0.1);
+      transform: translateX(-50%) translateZ(40px);
+    }
+    /* candle 3D */
+    .candle {
+      position: absolute;
+      bottom: 140px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(50px);
+      width: 18px;
+      height: 50px;
+      background: linear-gradient(180deg, #ffd966, #f0b84d);
+      border-radius: 30px 30px 6px 6px;
+      box-shadow: 0 0 0 3px #f0b84d, 0 16px 30px rgba(255, 180, 50, 0.5);
+      transition: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: bottom center;
+      z-index: 20;
+    }
+    .candle::before {
+      content: "✨";
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%) scale(1);
+      font-size: 32px;
+      filter: drop-shadow(0 0 20px #ffaa33) drop-shadow(0 0 40px #ff8800);
+      animation: sparkle 0.9s infinite alternate ease-in-out;
+      transition: 0.4s;
+    }
+    .candle-cut {
+      transform: translateX(-50%) translateZ(50px) rotate(20deg) scale(0.8);
+      opacity: 0.6;
+    }
+    .candle-cut::before {
+      content: "💫";
+      font-size: 26px;
+      animation: none;
+      filter: drop-shadow(0 0 12px #ffaa33);
+    }
+    @keyframes sparkle {
+      0% { transform: translateX(-50%) scale(0.8) rotate(-8deg); opacity: 0.7; }
+      100% { transform: translateX(-50%) scale(1.3) rotate(8deg); opacity: 1; text-shadow: 0 0 30px #feda7a, 0 0 60px #ff8800; }
+    }
+    /* icing 3D */
+    .icing {
+      position: absolute;
+      bottom: 110px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(45px);
+      width: 76%;
+      height: 18px;
+      background: #fff5e6;
+      border-radius: 40px;
+      box-shadow: inset 0 -6px 0 #eac2b0, 0 6px 12px rgba(0,0,0,0.1);
+      z-index: 15;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 8px;
+    }
+    .sprinkle {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 4px;
+      box-shadow: 0 0 0 2px #ffb3c6;
+      transform: translateZ(10px);
+      transition: 0.2s;
+    }
+    .sprinkle:nth-child(1) { background: #ff8a9c; }
+    .sprinkle:nth-child(2) { background: #f9d56e; }
+    .sprinkle:nth-child(3) { background: #9fd9b2; }
+    .sprinkle:nth-child(4) { background: #d9a0e6; }
+    .sprinkle:nth-child(5) { background: #f9b87e; }
+    .sprinkle:nth-child(6) { background: #ff6f91; }
+
+    /* cut line with glow */
+    .cut-line {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(60px);
+      width: 0%;
+      height: 6px;
+      background: #ff2a5a;
+      border-radius: 20px;
+      opacity: 0;
+      transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 40px #ff1f4a, 0 0 80px #ff0044;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .cut-line.show {
+      opacity: 1;
+      width: 92%;
+      top: 80px;
+      height: 8px;
+      box-shadow: 0 0 60px #ff2a5a, 0 0 120px #ff0044;
+    }
+
+    /* buttons */
+    .action-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin: 20px 0 12px;
+    }
+    .cut-btn, .reset-btn {
+      border: none;
+      border-radius: 80px;
+      font-weight: 800;
+      font-size: 1.5rem;
+      padding: 16px 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      box-shadow: 0 10px 0 #b87a86, 0 16px 30px rgba(190, 80, 100, 0.3);
+      border: 2px solid #ffe2ea;
+      background: #fdd1d9;
+      color: #581e2b;
+      transform: translateY(0);
+    }
+    .cut-btn:active, .reset-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 4px 0 #b87a86;
+    }
+    .cut-btn:disabled {
+      opacity: 0.6;
+      transform: translateY(4px);
+      box-shadow: 0 6px 0 #b87a86;
+      cursor: not-allowed;
+    }
+    .reset-btn {
+      background: #b6d7e0;
+      box-shadow: 0 10px 0 #6f97a3;
+      border-color: #daf0f5;
+      color: #1a3b45;
+      font-size: 1.2rem;
+      padding: 14px 30px;
+    }
+    .footnote {
+      margin-top: 18px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #7a2d42;
+      background: rgba(255, 240, 240, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 8px 28px;
+      border-radius: 60px;
+      display: inline-block;
+      border: 3px dashed #d67589;
+      animation: float 2s infinite alternate ease-in-out;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(-1deg); }
+      100% { transform: translateY(-6px) rotate(1deg); }
+    }
+    /* confetti canvas */
+    .confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    /* responsive */
+    @media (max-width: 600px) {
+      h1 { font-size: 2.8rem; }
+      .sub-message { font-size: 1.6rem; padding: 6px 22px; }
+      .cake { transform: scale(0.8); transform-origin: bottom center; }
+      .cake:hover { transform: scale(0.82) rotateY(4deg) rotateX(3deg); }
+      .cut-btn { font-size: 1.2rem; padding: 14px 24px; }
+      .reset-btn { font-size: 1rem; padding: 12px 20px; }
+      .footnote { font-size: 1.2rem; }
+    }
+    @media (max-width: 420px) {
+      .cake { transform: scale(0.65); }
+      .cake:hover { transform: scale(0.68); }
+      .card { padding: 16px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎂 Oshadi 🎂</h1>
+    <div class="sub-message">Happy birthday kiwwa onna ehenm 💖</div>
+
+    <div class="cake-stage" id="cakeStage">
+      <div class="cake-wrapper" id="cakeWrapper">
+        <div class="cake" id="cake">
+          <div class="layer layer-bottom"></div>
+          <div class="layer layer-middle"></div>
+          <div class="layer layer-top"></div>
+          <div class="icing">
+            <span class="sprinkle"></span>
+            <span class="sprinkle"></span>
+            <span class="sprinkle"></span>
+            <span class="sprinkle"></span>
+            <span class="sprinkle"></span>
+            <span class="sprinkle"></span>
+          </div>
+          <div class="candle" id="candle"></div>
+          <div class="cut-line" id="cutLine"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-area">
+      <button class="cut-btn" id="cutBtn">🔪 cut cake 🎂</button>
+      <button class="reset-btn" id="resetBtn">✨ new cake ✨</button>
+    </div>
+    <div class="footnote">
+      <span>🎉 Oshadi · slice & celebrate 🎉</span>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script>
+    (function() {
+      // ---------- confetti system (next gen) ----------
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+      let animationFrame;
+      let confettiActive = false;
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      class ConfettiParticle {
+        constructor() {
+          this.reset();
+        }
+        reset() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height * 0.4 - 30;
+          this.size = Math.random() * 12 + 6;
+          this.speedY = Math.random() * 10 + 6;
+          this.speedX = (Math.random() - 0.5) * 8;
+          this.color = `hsl(${Math.random() * 360}, 85%, 60%)`;
+          this.rotation = Math.random() * Math.PI * 2;
+          this.rotationSpeed = (Math.random() - 0.5) * 0.25;
+          this.shape = Math.floor(Math.random() * 4); // 0:rect,1:circle,2:tri,3:star
+          this.wobble = Math.random() * 0.04;
+          this.wobbleSpeed = Math.random() * 0.03 + 0.01;
+          this.phase = Math.random() * 100;
+        }
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX + Math.sin(this.phase) * 1.2;
+          this.phase += this.wobbleSpeed;
+          this.rotation += this.rotationSpeed;
+          if (this.y > height + 30) {
+            this.reset();
+            this.y = -20;
+          }
+          if (this.x < -30) this.x = width + 20;
+          if (this.x > width + 30) this.x = -20;
+        }
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          ctx.shadowColor = 'rgba(255,200,100,0.6)';
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = this.color;
+          const s = this.size;
+          if (this.shape === 0) { // rect
+            ctx.fillRect(-s/2, -s/3, s, s * 0.6);
+          } else if (this.shape === 1) { // circle
+            ctx.beginPath();
+            ctx.arc(0, 0, s/2.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (this.shape === 2) { // triangle
+            ctx.beginPath();
+            ctx.moveTo(0, -s/2);
+            ctx.lineTo(s/2, s/2);
+            ctx.lineTo(-s/2, s/2);
+            ctx.closePath();
+            ctx.fill();
+          } else { // star (simplified)
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+              const angle = (i / 10) * Math.PI * 2;
+              const r = i % 2 === 0 ? s/2 : s/4;
+              const x = Math.cos(angle) * r;
+              const y = Math.sin(angle) * r;
+              i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      function startConfetti(duration = 5000) {
+        if (confettiActive) {
+          // add more
+          for (let i = 0; i < 60; i++) {
+            particles.push(new ConfettiParticle());
+          }
+          return;
+        }
+        confettiActive = true;
+        for (let i = 0; i < 220; i++) {
+          particles.push(new ConfettiParticle());
+        }
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+
+        function drawConfetti() {
+          if (!confettiActive) {
+            ctx.clearRect(0, 0, width, height);
+            return;
+          }
+          ctx.clearRect(0, 0, width, height);
+          for (let p of particles) {
+            p.update();
+            p.draw();
+          }
+          animationFrame = requestAnimationFrame(drawConfetti);
+        }
+        drawConfetti();
+
+        setTimeout(() => {
+          confettiActive = false;
+          if (animationFrame) cancelAnimationFrame(animationFrame);
+          ctx.clearRect(0, 0, width, height);
+          particles = [];
+        }, duration);
+      }
+
+      // ---------- cake cutting (next level) ----------
+      const cutBtn = document.getElementById('cutBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const candle = document.getElementById('candle');
+      const cutLine = document.getElementById('cutLine');
+      const cakeWrapper = document.getElementById('cakeWrapper');
+      const cake = document.getElementById('cake');
+      const stage = document.getElementById('cakeStage');
+
+      let isCut = false;
+      let cutCount = 0;
+
+      function cutCake() {
+        if (isCut) return;
+        isCut = true;
+        cutCount++;
+
+        // candle falls
+        candle.classList.add('candle-cut');
+        // cut line appears with glow
+        cutLine.classList.add('show');
+
+        // 3D shake
+        cakeWrapper.style.transform = 'scale(0.96) rotateX(6deg) rotateZ(2deg)';
+        setTimeout(() => {
+          cakeWrapper.style.transform = 'scale(1) rotateX(0deg) rotateZ(0deg)';
+        }, 300);
+
+        // confetti burst + extra
+        startConfetti(6000);
+
+        // disable cut
+        cutBtn.disabled = true;
+        cutBtn.innerHTML = '🎂 slice! 🎉';
+
+        // floating message "kiwwa onna ehenm"
+        const msg = document.createElement('div');
+        msg.innerText = '✨ kiwwa onna ehenm ✨';
+        msg.style.position = 'absolute';
+        msg.style.top = '-12px';
+        msg.style.left = '50%';
+        msg.style.transform = 'translateX(-50%) translateZ(30px)';
+        msg.style.background = 'rgba(255, 215, 225, 0.9)';
+        msg.style.backdropFilter = 'blur(8px)';
+        msg.style.padding = '8px 30px';
+        msg.style.borderRadius = '80px';
+        msg.style.fontWeight = '800';
+        msg.style.fontSize = '1.6rem';
+        msg.style.color = '#a13d54';
+        msg.style.boxShadow = '0 8px 0 #c98798, 0 16px 40px rgba(0,0,0,0.15)';
+        msg.style.border = '2px solid white';
+        msg.style.zIndex = '50';
+        msg.style.whiteSpace = 'nowrap';
+        msg.style.letterSpacing = '1px';
+        msg.id = 'floatingMsg';
+        stage.style.position = 'relative';
+        stage.style.transformStyle = 'preserve-3d';
+        const oldMsg = document.getElementById('floatingMsg');
+        if (oldMsg) oldMsg.remove();
+        stage.appendChild(msg);
+
+        // also wiggle cake
+        cake.style.animation = 'wiggleCake 0.6s ease';
+        setTimeout(() => { cake.style.animation = ''; }, 700);
+
+        // extra sparkles
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            const spark = document.createElement('div');
+            spark.innerText = '✨';
+            spark.style.position = 'fixed';
+            spark.style.fontSize = (20 + Math.random() * 30) + 'px';
+            spark.style.left = (10 + Math.random() * 80) + '%';
+            spark.style.top = (10 + Math.random() * 60) + '%';
+            spark.style.pointerEvents = 'none';
+            spark.style.zIndex = '9998';
+            spark.style.opacity = '0.9';
+            spark.style.transition = 'all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            spark.style.transform = 'scale(0) rotate(0deg)';
+            document.body.appendChild(spark);
+            requestAnimationFrame(() => {
+              spark.style.transform = 'scale(1.8) rotate(360deg)';
+              spark.style.opacity = '0';
+            });
+            setTimeout(() => spark.remove(), 1500);
+          }, i * 200);
+        }
+      }
+
+      // inject keyframe for wiggle
+      const styleSheet = document.createElement("style");
+      styleSheet.textContent = `
+        @keyframes wiggleCake {
+          0% { transform: rotate(0deg) scale(1); }
+          25% { transform: rotate(4deg) scale(1.02); }
+          50% { transform: rotate(-4deg) scale(0.98); }
+          75% { transform: rotate(2deg) scale(1.01); }
+          100% { transform: rotate(0deg) scale(1); }
+        }
+      `;
+      document.head.appendChild(styleSheet);
+
+      function resetCake() {
+        isCut = false;
+        candle.classList.remove('candle-cut');
+        cutLine.classList.remove('show');
+        cutBtn.disabled = false;
+        cutBtn.innerHTML = '🔪 cut cake 🎂';
+        const oldMsg = document.getElementById('floatingMsg');
+        if (oldMsg) oldMsg.remove();
+        cakeWrapper.style.transform = 'scale(1) rotateX(0deg) rotateZ(0deg)';
+        cake.style.animation = '';
+        // stop confetti
+        confettiActive = false;
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+        ctx.clearRect(0, 0, width, height);
+        particles = [];
+        // extra reset pop
+        cutCount = 0;
+      }
+
+      cutBtn.addEventListener('click', cutCake);
+      resetBtn.addEventListener('click', resetCake);
+      cakeWrapper.addEventListener('click', (e) => {
+        if (!isCut) cutCake();
+      });
+
+      // on load: mini confetti + message
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          startConfetti(2200);
+        }, 300);
+
+        // floating "Oshadi" after 1.5s
+        setTimeout(() => {
+          const banner = document.createElement('div');
+          banner.innerText = '🎈 Oshadi 🎈';
+          banner.style.position = 'fixed';
+          banner.style.bottom = '30px';
+          banner.style.right = '30px';
+          banner.style.background = 'rgba(255, 180, 200, 0.85)';
+          banner.style.backdropFilter = 'blur(10px)';
+          banner.style.padding = '16px 32px';
+          banner.style.borderRadius = '80px';
+          banner.style.fontWeight = '800';
+          banner.style.fontSize = '1.6rem';
+          banner.style.boxShadow = '0 10px 0 #b36d7e, 0 20px 50px rgba(0,0,0,0.15)';
+          banner.style.border = '3px solid white';
+          banner.style.zIndex = '100';
+          banner.style.color = '#3f1420';
+          banner.style.transform = 'rotate(2deg)';
+          banner.style.animation = 'float 2s infinite alternate ease-in-out';
+          document.body.appendChild(banner);
+          setTimeout(() => {
+            banner.style.transition = 'opacity 1s';
+            banner.style.opacity = '0';
+            setTimeout(() => banner.remove(), 1200);
+          }, 4500);
+        }, 1200);
+      });
+    })();
+  </script>
+</body>
+</html>
